@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#141414"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#2f2f2f" stroke-width="2"/>
+
+  <!-- 4 tier rows (S / A / B / D signature palette) -->
+  <g transform="translate(8 9)">
+    <!-- Row 1: S -->
+    <rect x="0" y="0" width="13" height="10" rx="2.5" fill="#ff7f7f"/>
+    <rect x="15" y="0" width="33" height="10" rx="2.5" fill="#232320"/>
+    <!-- Row 2: A -->
+    <rect x="0" y="12" width="13" height="10" rx="2.5" fill="#ffbf7f"/>
+    <rect x="15" y="12" width="33" height="10" rx="2.5" fill="#232320"/>
+    <!-- Row 3: B -->
+    <rect x="0" y="24" width="13" height="10" rx="2.5" fill="#ffdf7f"/>
+    <rect x="15" y="24" width="33" height="10" rx="2.5" fill="#232320"/>
+    <!-- Row 4: D -->
+    <rect x="0" y="36" width="13" height="10" rx="2.5" fill="#bfff7f"/>
+    <rect x="15" y="36" width="33" height="10" rx="2.5" fill="#232320"/>
+
+    <!-- Model tiles placed across tiers (including one straddling the A/B line!) -->
+    <rect x="18" y="1" width="9" height="8" rx="2" fill="#f4f4f2"/>
+    <rect x="30" y="1" width="9" height="8" rx="2" fill="#338ced"/>
+    <rect x="23" y="13" width="9" height="8" rx="2" fill="#f4f4f2"/>
+    <rect x="36" y="19" width="9" height="8" rx="2" fill="#f4f4f2" stroke="#141414" stroke-width="1"/>
+    <rect x="19" y="25" width="9" height="8" rx="2" fill="#f4f4f2"/>
+    <rect x="28" y="37" width="9" height="8" rx="2" fill="#f4f4f2" opacity=".82"/>
+  </g>
+</svg>

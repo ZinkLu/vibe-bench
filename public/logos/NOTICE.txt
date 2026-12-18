@@ -1,0 +1,2 @@
+Logos in this folder come from @lobehub/icons-static-svg 1.107.0 (MIT License, https://github.com/lobehub/lobe-icons).
+They were resized and mono icons recolored. Brand logos remain trademarks of their owners and are used only to identify the models.

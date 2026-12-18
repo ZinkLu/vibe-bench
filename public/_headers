@@ -1,0 +1,5 @@
+# Cloudflare Pages headers. The catalog changes whenever the data is rebuilt, so revalidate it.
+/data/*
+  Cache-Control: public, max-age=0, must-revalidate
+/logos/*
+  Cache-Control: public, max-age=86400

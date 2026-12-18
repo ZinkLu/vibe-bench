@@ -1,0 +1,6 @@
+# Cloudflare Pages: static site built by Vite into dist/.
+#   npm run preview   build, then serve dist/ locally the way Pages would
+#   npm run deploy    build, then upload dist/ (first time: npx wrangler login)
+name = "rank-your-benchmark"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"

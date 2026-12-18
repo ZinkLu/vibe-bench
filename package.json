@@ -1,0 +1,32 @@
+{
+  "name": "rank-your-benchmark",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Tier-list the models by vibe, see which benchmarks agree with you.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite build && wrangler pages dev dist",
+    "deploy": "vite build && wrangler pages deploy dist",
+    "data": "node scripts/build-data.mjs",
+    "test": "node --test test/",
+    "validate": "node scripts/validate-scoring.mjs && node scripts/validate-dimensions.mjs"
+  },
+  "engines": {
+    "node": ">=22.19"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@radix-ui/react-tooltip": "^1.5.1",
+    "html-to-image": "^1.11.13",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4",
+    "wrangler": "^4.176.0"
+  }
+}
