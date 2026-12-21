@@ -81,8 +81,27 @@ npm run deploy     # build, then upload dist/ to Cloudflare Pages
 ```
 
 The site is fully static, so Cloudflare Pages needs no Functions.
-- **Deploy from this machine**: run `npx wrangler login` once, then `npm run deploy`. The first deploy creates a Pages project named `rank-your-benchmark` (set in `wrangler.toml`).
-- **Or deploy from Git**: connect the repository in the Cloudflare dashboard with build command `npm run build` and output directory `dist`. `.node-version` pins Node 22 for the build.
+
+### Automatic CI/CD (GitHub Actions)
+
+`.github/workflows/ci.yml` runs on every pull request, every push to `main`, and on manual runs (`workflow_dispatch`):
+
+- **CI** (every trigger): `npm ci`, `node --test`, `npm run build`. Pull requests stop here — they only test and build, never deploy.
+- **Deploy** (pushes to `main` and manual runs on `main` only): after CI succeeds, the exact `dist/` that CI built is uploaded to the Cloudflare Pages project `rank-your-benchmark` on branch `main`, using the project's own wrangler. Manual runs on any other ref run CI but do not deploy.
+
+Deployment authenticates with two repository Actions secrets (Settings → Secrets and variables → Actions):
+
+| Secret | Purpose |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | Cloudflare API token with Cloudflare Pages edit permission |
+| `CLOUDFLARE_ACCOUNT_ID` | ID of the Cloudflare account that owns the Pages project |
+
+The workflow keeps only `contents: read` permission and never prints secret values. Production is served at https://rank-your-benchmark.pages.dev (and the custom domain at the top of this README).
+
+### Preview and manual local deploy
+
+- **Preview**: `npm run preview` builds, then serves `dist/` locally with wrangler the way Cloudflare Pages will. Nothing is uploaded.
+- **Manual deploy from this machine**: run `npx wrangler login` once, then `npm run deploy` to build and upload `dist/`. This uses your own Cloudflare login, not the repository secrets, and is independent of CI. The Pages project name `rank-your-benchmark` is set in `wrangler.toml`; `.node-version` pins Node 22.
 - `public/_headers` makes browsers revalidate the catalog on every visit, so a data refresh shows up straight away, and caches logos for a day.
 
 ## Code layout
