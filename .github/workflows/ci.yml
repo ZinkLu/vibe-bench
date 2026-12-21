@@ -18,5 +18,7 @@ jobs:
         with:
           node-version-file: .node-version
       - run: npm ci
-      - run: npm test
+      # Use bare `node --test`: the repo's `npm test` script passes a directory
+      # to --test, which Node 22 (.node-version) does not support.
+      - run: node --test
       - run: npm run build
