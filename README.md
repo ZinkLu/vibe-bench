@@ -63,7 +63,7 @@ The area is right well under half the time, which is why the headline stops at t
 - **Flat boards**: boards whose scores barely differ (std < 1.5 on 0–100) are dropped, as are boards that have stopped publishing or cover too few current models.
 - **Reasoning effort**: when a model has results at several efforts, its best result is used (for speed and price, the fastest and cheapest).
 
-`catalog.excluded` lists every excluded board and its reason. The current catalog is from the 2026-12-20 snapshot: 454 boards, 291 models.
+`catalog.excluded` lists every excluded board and its reason. The current catalog is from the 2026-12-23 snapshot: 463 boards, 297 models.
 
 ## Run and deploy
 
